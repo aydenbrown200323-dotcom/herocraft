@@ -12,8 +12,10 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: 9.2.1
+      - run: unzip -o herocraft-1.21.11.zip
       - run: gradle build
+        working-directory: herocraft
       - uses: actions/upload-artifact@v4
         with:
           name: herocraft
-          path: build/libs/*.jar
+          path: herocraft/build/libs/*.jar
